@@ -1,0 +1,28 @@
+- Look into temporal convolutional SNNs
+	- Temporal convolutional networks are normal convolutional networks.
+	- The sole difference is how the data goes into the network
+- The current justification for the SNNs won't work
+	- The justification we gave: spikes -> spikes will allow better prediction
+	- Frame the project as modeling how the brain solves the problem?
+- Two possible architectures of these networks:
+	- Convolutional
+		- A standard one, with loop-backs from cells to themselves
+		- Achievable without modifying the backprop/feedforward equations
+	- Recurrent
+		- Each neuron has an input from the previous time slice
+		- In a diagram, the first layer has a bunch of arrows pointing right/down
+		- Would require modification of the equations
+- On the subject of compute time:
+	- Learn to use the following tools:
+		- Linux (done!)
+		- Docker
+		- PyTorch
+	- Implied sub-point: get these models into a much more efficient form
+		- How can we rewrite the models in an efficient form?
+- Start with an entirely traditional network, and try to predict it
+- Shave off a layer, and replace it with a spiking layer.
+	- Train the spiking layer on the output of the traditional layer
+	- Repeat this cycle, moving the network towards more and more spiking layers
+	- Stop when either:
+		- the network performance starts declining
+		- when every single layer is spiking
