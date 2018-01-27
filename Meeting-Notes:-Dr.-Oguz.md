@@ -1,0 +1,11 @@
+- Random forest
+	* A bunch of decision trees created with different data subsets
+- Final measurement statistics
+	- ROC curve
+		- Not a perfect measure; still tends to overestimate performance
+	- Precision/recall curve
+		- Use this in unison with the ROC curve
+- Determining the effect of one variable
+	- Keep all the other variables the same
+	- Randomly permute the values of the one variable among all the possibilities
+	- See how that effects the outcome
