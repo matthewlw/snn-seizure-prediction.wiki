@@ -30,3 +30,9 @@ refractoriness. Modeling this would require modifying neuron connections on the
 fly. While PyTorch, the software package we are using, can handle this, this
 modification has the potential to remove our performance gains from
 vectorization if done wrong.
+
+Alternatively, we could modify the model which Ghosh-Dastidar and Adeli (2009)
+proposed, and instead of taking into account only the most recent spike,
+take into account all previous spikes with an exponential decay. This is
+plausible because a neuron is indeed influenced by all previous states of the
+neuron.
